@@ -96,6 +96,9 @@ import { CalificacionController } from '../presentation/controllers/calificacion
 import { CatalogoController } from '../presentation/controllers/catalogo.controller.js';
 import { AdminController } from '../presentation/controllers/admin.controller.js';
 import { EstadisticasController } from '../presentation/controllers/estadisticas.controller.js';
+// ---------- casos de uso: sistema ----------
+import { ObtenerEstadoApi } from '../application/use-cases/queries/sistema/obtener-estado-api.js';
+import { SistemaController } from '../presentation/controllers/sistema.controller.js';
 
 export const crearContenedor = ({ dataSource, config }) => {
   // ===== repositorios =====
@@ -213,8 +216,12 @@ export const crearContenedor = ({ dataSource, config }) => {
     obtenerEstadisticasPublicas: new ObtenerEstadisticasPublicas(estadisticasRepository)
   });
 
+  const sistema = new SistemaController({
+    obtenerEstadoApi: new ObtenerEstadoApi({ version: config.version })
+  });
+
   return {
     tokenService,
-    controllers: { usuario, proyecto, propuesta, contrato, pago, mensaje, calificacion, catalogo, admin, estadisticas }
+    controllers: { usuario, proyecto, propuesta, contrato, pago, mensaje, calificacion, catalogo, admin, estadisticas, sistema }
   };
 };

@@ -1,8 +1,13 @@
 import dotenv from 'dotenv';
+import { readFileSync } from 'node:fs';
 
 dotenv.config();
 
+// Versión de la API, leída de package.json (se usa en GET /api/health)
+const { version } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+
 export const config = {
+  version,
   puerto: Number(process.env.PORT) || 3000,
   frontendUrl: process.env.FRONTEND_URL,
   jwt: {

@@ -201,6 +201,7 @@ Las rutas protegidas requieren el encabezado `Authorization: Bearer <JWT>`. El p
 | `/api` (catálogos) | `GET /categorias`, `GET /profesiones`, `GET /metodos-pago`, `GET /configuracion` (tarifa del IVA). Altas, cambios y bajas solo para administrador |
 | `/api/admin` | `GET /usuarios`, `PATCH /usuarios/:id/desactivar`, `PATCH /usuarios/:id/reactivar`, `GET /auditoria`, `GET /estadisticas` |
 | `/api/estadisticas` | `GET /` (público) |
+| `/api/health` | `GET /` (público): estado, versión y tiempo activo de la API, sin consultar la base de datos |
 
 ## Autenticación y 2FA
 

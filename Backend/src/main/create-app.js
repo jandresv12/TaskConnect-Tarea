@@ -16,6 +16,7 @@ import { crearCalificacionRoutes } from '../presentation/routes/calificacion.rou
 import { crearCatalogoRoutes } from '../presentation/routes/catalogo.routes.js';
 import { crearAdminRoutes } from '../presentation/routes/admin.routes.js';
 import { crearEstadisticasRoutes } from '../presentation/routes/estadisticas.routes.js';
+import { crearSistemaRoutes } from '../presentation/routes/sistema.routes.js';
 
 export const crearApp = ({ controllers, tokenService, config }) => {
   const app = express();
@@ -51,6 +52,7 @@ export const crearApp = ({ controllers, tokenService, config }) => {
 
   app.use('/api/admin', crearAdminRoutes(controllers.admin, autenticar));
   app.use('/api/estadisticas', crearEstadisticasRoutes(controllers.estadisticas));
+  app.use('/api/health', crearSistemaRoutes(controllers.sistema));
 
   app.use(manejarErrores);
 
