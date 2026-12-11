@@ -4,12 +4,20 @@ Todos los cambios importantes de TaskConnect se registran en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [1.2.0] - 2026-12-10
 
 ### Agregado
-- Guía de contribución `CONTRIBUTING.md` con el flujo de ramas, commits, Pull Requests y resolución de conflictos.
-- Plantillas de GitHub para solicitudes de cambio (Issues) y Pull Requests.
-- Este registro de cambios.
+- Endpoint público `GET /api/health` con el estado, la versión y el tiempo activo de la API (#4).
+- Pruebas unitarias del backend con `node:test` y el comando `npm test` (#2).
+- Guía de contribución `CONTRIBUTING.md`, plantillas de Issues y Pull Requests, y este CHANGELOG (#1).
+- Plantilla de variables de entorno `Backend/.env.example`, sin valores reales (#3).
+
+### Cambiado
+- `.gitignore` de la raíz ampliado con variables de entorno, credenciales, compilados y logs (#3).
+- Versión de backend y frontend actualizada a 1.2.0.
+
+### Eliminado
+- `Backend/proyectoBackend.xml`, volcado de todo el código generado con Repomix (#3).
 
 ## [1.1.1] - 2026-12-07
 
